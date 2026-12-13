@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mati City Barbershop &amp; Salon Locator">
+    <rect width="64" height="64" rx="16" fill="#132a24"/>
+    <circle cx="20" cy="20" r="6" fill="none" stroke="#e7d4b2" stroke-width="3"/>
+    <circle cx="20" cy="44" r="6" fill="none" stroke="#e7d4b2" stroke-width="3"/>
+    <path d="M46 12 25.5 32.5M34 28l12 12M25.5 32.5 34 36" fill="none" stroke="#e7d4b2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="44" r="3" fill="#c29a5b"/>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10241f"/>
+      <stop offset="1" stop-color="#1d3a31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#d8a657" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#d8a657" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#f4e9d5" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.045"/></feComponentTransfer>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#lines)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+
+      <!-- Barber pole stripes -->
+    <g opacity=".16" transform="rotate(18 930 250)">
+              <rect x="760" y="-120" width="10" height="760" fill="#d8a657"/>
+              <rect x="782" y="-120" width="16" height="760" fill="#d8a657"/>
+              <rect x="804" y="-120" width="22" height="760" fill="#d8a657"/>
+              <rect x="826" y="-120" width="10" height="760" fill="#d8a657"/>
+              <rect x="848" y="-120" width="16" height="760" fill="#d8a657"/>
+              <rect x="870" y="-120" width="22" height="760" fill="#d8a657"/>
+              <rect x="892" y="-120" width="10" height="760" fill="#d8a657"/>
+              <rect x="914" y="-120" width="16" height="760" fill="#d8a657"/>
+              <rect x="936" y="-120" width="22" height="760" fill="#d8a657"/>
+              <rect x="958" y="-120" width="10" height="760" fill="#d8a657"/>
+              <rect x="980" y="-120" width="16" height="760" fill="#d8a657"/>
+              <rect x="1002" y="-120" width="22" height="760" fill="#d8a657"/>
+          </g>
+    <!-- Arch -->
+    <path d="M760 650V300c0-140 110-250 250-250s250 110 250 250v350" fill="none" stroke="#d8a657" stroke-opacity=".5" stroke-width="2"/>
+    <!-- Scissors -->
+    <g transform="translate(850 280) rotate(-12)" fill="none" stroke="#f4e9d5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+      <circle cx="0" cy="0" r="42"/>
+      <circle cx="0" cy="150" r="42"/>
+      <path d="M60 30 218 155M155 145 300 300M55 120 122 82"/>
+    </g>
+  
+  <!-- Frame -->
+  <rect x="48" y="48" width="1104" height="704" fill="none" stroke="#f4e9d5" stroke-opacity=".16"/>
+
+  <!-- Text -->
+  <g fill="#f4e9d5">
+    <text x="92" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="7" opacity=".7">MATI CITY · DAVAO ORIENTAL</text>
+    <text x="86" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="112" letter-spacing="-2">
+      BARBER CO.    </text>
+    <text x="92" y="654" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4" opacity=".65">
+      CUTS  ·  SHAVES  ·  GROOMING    </text>
+  </g>
+  <line x1="92" y1="690" x2="420" y2="690" stroke="#d8a657" stroke-width="4"/>
+  <g fill="#f4e9d5" opacity=".55">
+    <text x="92" y="730" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">EST. 2020</text>
+    <text x="1000" y="730" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">NO. 01</text>
+  </g>
+
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".55"/>
+</svg>
+    

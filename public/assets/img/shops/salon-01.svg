@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2ded6"/>
+      <stop offset="1" stop-color="#e7c6be"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#8c5b4f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#8c5b4f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#4a2f2a" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.045"/></feComponentTransfer>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#lines)"/>
+  <rect width="1200" height="800" fill="url(#glow)"/>
+
+      <!-- Soft organic shapes -->
+    <ellipse cx="930" cy="260" rx="310" ry="290" fill="#8c5b4f" opacity=".14" filter="url(#soft)"/>
+    <g fill="none" stroke="#8c5b4f" stroke-width="3" opacity=".55">
+      <circle cx="955" cy="300" r="160"/>
+      <circle cx="955" cy="300" r="220" stroke-dasharray="2 14"/>
+    </g>
+    <!-- Sparkle / flower -->
+    <g transform="translate(955 300)" fill="#4a2f2a" opacity=".9">
+      <path d="M0-150c22 84 66 128 150 150-84 22-128 66-150 150-22-84-66-128-150-150 84-22 128-66 150-150Z"/>
+      <circle cx="0" cy="0" r="34" fill="#8c5b4f"/>
+    </g>
+    <g stroke="#4a2f2a" stroke-width="2" opacity=".45" fill="none">
+      <path d="M700 600c80-40 150-40 230 0"/>
+      <path d="M730 630c60-28 120-28 180 0"/>
+    </g>
+  
+  <!-- Frame -->
+  <rect x="48" y="48" width="1104" height="704" fill="none" stroke="#4a2f2a" stroke-opacity=".16"/>
+
+  <!-- Text -->
+  <g fill="#4a2f2a">
+    <text x="92" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="7" opacity=".7">MATI CITY · DAVAO ORIENTAL</text>
+    <text x="86" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="96" letter-spacing="-2">
+      BEAUTY STUDIO    </text>
+    <text x="92" y="654" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4" opacity=".65">
+      HAIR  ·  COLOUR  ·  SPA    </text>
+  </g>
+  <line x1="92" y1="690" x2="420" y2="690" stroke="#8c5b4f" stroke-width="4"/>
+  <g fill="#4a2f2a" opacity=".55">
+    <text x="92" y="730" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">EST. 2020</text>
+    <text x="1000" y="730" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="3">NO. 01</text>
+  </g>
+
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".55"/>
+</svg>
+    

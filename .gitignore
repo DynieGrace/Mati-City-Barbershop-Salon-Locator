@@ -1,0 +1,7 @@
+/database/database.sqlite
+/database/database.sqlite-*
+/storage/logs/*.log
+/public/uploads/*
+!/public/uploads/.gitkeep
+.DS_Store
+Thumbs.db
