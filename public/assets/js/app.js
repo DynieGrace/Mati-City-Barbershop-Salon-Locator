@@ -239,6 +239,29 @@
         });
     };
 
+    const initCopyButtons = () => {
+        $$("[data-copy-key]").forEach((button) => {
+            button.addEventListener("click", async () => {
+                const input = document.querySelector("[data-api-key-input]");
+                if (!input) {
+                    return;
+                }
+                const value = input.value;
+                try {
+                    await navigator.clipboard.writeText(value);
+                } catch (error) {
+                    input.select();
+                    document.execCommand("copy");
+                }
+                const original = button.innerHTML;
+                button.innerHTML = "Copied";
+                window.setTimeout(() => {
+                    button.innerHTML = original;
+                }, 1800);
+            });
+        });
+    };
+
     const initFileInputs = () => {
         $$("input[data-file-input]").forEach((input) => {
             const label = input.closest(".file-input")?.querySelector("[data-file-label]");
@@ -1155,6 +1178,7 @@
         initPasswordToggles();
         initLoadingForms();
         initConfirmForms();
+        initCopyButtons();
         initFileInputs();
         initNearMe();
         initReveals();

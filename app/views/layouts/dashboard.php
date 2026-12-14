@@ -64,6 +64,8 @@ $dashboardLabel = $role === 'admin' ? 'Admin console' : 'Owner workspace';
                 <a class="<?= $activeNav === 'reviews' ? 'is-active' : '' ?>" href="<?= url('/admin/reviews') ?>"><?= icon('star') ?><span>Reviews</span></a>
                 <p class="sidebar-label">City</p>
                 <a class="<?= $activeNav === 'map' ? 'is-active' : '' ?>" href="<?= url('/admin/map') ?>"><?= icon('map-pin') ?><span>City map</span></a>
+                <p class="sidebar-label">Integrations</p>
+                <a class="<?= $activeNav === 'api-keys' ? 'is-active' : '' ?>" href="<?= url('/admin/api-keys') ?>"><?= icon('shield') ?><span>API keys</span></a>
             <?php endif; ?>
         </nav>
 
@@ -92,6 +94,7 @@ $dashboardLabel = $role === 'admin' ? 'Admin console' : 'Owner workspace';
                     'users'    => 'User accounts',
                     'reviews'  => 'Reviews & ratings',
                     'map'      => 'City map',
+                    'api-keys' => 'API keys',
                     'profile'  => 'Account settings',
                     default    => 'Dashboard',
                 }) ?></strong>

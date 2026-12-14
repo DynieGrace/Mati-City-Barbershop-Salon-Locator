@@ -4,8 +4,8 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?= url('/') ?>">Home</a><span>/</span><span>About</span></nav>
         <div class="about-hero">
             <p class="eyebrow eyebrow-light">About the Locator</p>
-            <h1>A local map for<br><em>local grooming.</em></h1>
-            <p>Mati City Barbershop &amp; Salon Locator is a community directory built to make local barbershops, salons and spas easier to find, compare and visit.</p>
+            <h1>A local map for<br><em>local style.</em></h1>
+            <p>Mati City Barbershop &amp; Salon Locator is a community directory built to make local barbershops and salons easier to find, compare and visit.</p>
         </div>
     </div>
 </section>
@@ -14,7 +14,7 @@
     <div class="container about-grid">
         <article class="about-main">
             <h2>Why this exists</h2>
-            <p>Mati City has a rich and growing grooming scene, but finding the right shop often depends on word of mouth. Prices are unclear, opening hours are scattered across social media, and visitors rarely know which barangay to search.</p>
+            <p>Mati City has a rich and growing barbershop and salon scene, but finding the right shop often depends on word of mouth. Prices are unclear, opening hours are scattered across social media, and visitors rarely know which barangay to search.</p>
             <p>The locator brings that information into one consistent, verified directory. Customers can search by service, compare fees, check capacity and operating hours, read real reviews, and get directions to the exact pinned location.</p>
 
             <h2>How verification works</h2>

@@ -18,6 +18,9 @@ function seed_database(PDO $pdo): void
             ['Marco Reyes',             'owner@matilocator.test',     'Owner@123',    'owner',    '0917 111 2222', 'active', 95],
             ['Liza Fernandez',          'liza@matilocator.test',      'Owner@123',    'owner',    '0918 222 3333', 'active', 82],
             ['Jomar Diaz',              'jomar@matilocator.test',     'Owner@123',    'owner',    '0999 333 4444', 'active', 70],
+            ['Andrea Villanueva',       'andrea@matilocator.test',    'Owner@123',    'owner',    '0917 444 5555', 'active', 68],
+            ['Rico Mendoza',            'rico@matilocator.test',      'Owner@123',    'owner',    '0918 555 6666', 'active', 55],
+            ['Grace Lim',               'grace@matilocator.test',     'Owner@123',    'owner',    '0999 666 7777', 'active', 42],
             ['Carlo Santos',            'pending@matilocator.test',   'Owner@123',    'owner',    '0906 444 5555', 'active', 4],
             ['Ana Villanueva',          'customer@matilocator.test',  'Customer@123', 'customer', '0927 555 6666', 'active', 75],
             ['Brian Mercado',           'brian@example.com',          'Customer@123', 'customer', '0917 666 7777', 'active', 64],
@@ -54,11 +57,10 @@ function seed_database(PDO $pdo): void
         // Categories
         // -----------------------------------------------------------------
         $categories = [
-            ['Barbershop',   'barbershop', 'barbershop', 'scissors', 'Classic cuts, fades, shaves and grooming for men and boys.'],
+            ['Barbershop',   'barbershop', 'barbershop', 'scissors', 'Classic cuts, fades and shaves for men and boys.'],
             ['Hair Salon',   'hair-salon', 'salon',      'sparkles', 'Cuts, colouring, rebonding and styling for every hair type.'],
             ['Beauty Salon', 'beauty-salon', 'salon',    'flower',   'Makeup, facials, waxing and full beauty services.'],
-            ['Nail & Spa',   'nail-spa',   'salon',      'spa',      'Manicures, pedicures, massage and relaxing spa treatments.'],
-            ['Unisex Salon', 'unisex-salon', 'both',     'brush',    'Modern hair and grooming services for the whole family.'],
+            ['Unisex Salon', 'unisex-salon', 'both',     'brush',    'Modern hair and styling services for the whole family.'],
         ];
 
         $catStmt = $pdo->prepare(
@@ -85,6 +87,9 @@ function seed_database(PDO $pdo): void
             ['owner@matilocator.test', 'Marco Reyes',    '0917 111 2222', 'MATI-BP-2024-0193', 'approved', 88],
             ['liza@matilocator.test',  'Liza Fernandez', '0918 222 3333', 'MATI-BP-2023-0451', 'approved', 76],
             ['jomar@matilocator.test', 'Jomar Diaz',     '0999 333 4444', 'MATI-BP-2025-0087', 'approved', 51],
+            ['andrea@matilocator.test', 'Andrea Villanueva', '0917 444 5555', 'MATI-BP-2024-0221', 'approved', 68],
+            ['rico@matilocator.test',   'Rico Mendoza',  '0918 555 6666', 'MATI-BP-2023-0318', 'approved', 55],
+            ['grace@matilocator.test',  'Grace Lim',     '0999 666 7777', 'MATI-BP-2025-0142', 'approved', 42],
             ['pending@matilocator.test', 'Carlo Santos', '0906 444 5555', 'MATI-BP-2026-0112', 'pending',  4],
         ];
 
@@ -96,8 +101,8 @@ function seed_database(PDO $pdo): void
         );
         $ownerIds = [];
         foreach ($owners as $o) {
-            $created = gmdate('Y-m-d H:i:s', time() - ($o[6] * 86400));
-            $reviewedAt = $o[4] === 'approved' ? gmdate('Y-m-d H:i:s', time() - (($o[6] - 1) * 86400)) : null;
+            $created = gmdate('Y-m-d H:i:s', time() - ($o[5] * 86400));
+            $reviewedAt = $o[4] === 'approved' ? gmdate('Y-m-d H:i:s', time() - (($o[5] - 1) * 86400)) : null;
             $ownerStmt->execute([
                 ':user_id'     => $userIds[$o[0]],
                 ':owner_name'  => $o[1],
@@ -146,7 +151,7 @@ function seed_database(PDO $pdo): void
                 'name' => "The Gentleman's Chair", 'slug' => 'the-gentlemens-chair',
                 'address' => 'Quezon Street, Matiao, Mati City', 'barangay' => 'Matiao',
                 'contact' => '0999 333 4444', 'email' => 'book@gentlemanschair.ph',
-                'description' => "A quiet, wood-panelled barbershop for men who take their grooming seriously. The Gentleman's Chair offers precision cuts, beard sculpting and traditional straight-razor shaves in a private, club-like setting. Ask for the signature charcoal facial if you have an extra thirty minutes — it is the best-kept secret on Quezon Street.",
+                'description' => "A quiet, wood-panelled barbershop for men who take their look seriously. The Gentleman's Chair offers precision cuts, beard sculpting and traditional straight-razor shaves in a private, club-like setting. Ask for the signature charcoal facial if you have an extra thirty minutes — it is the best-kept secret on Quezon Street.",
                 'hours' => $standardHours($weekdayHours, $closed),
                 'chairs' => 3, 'stations' => 0, 'capacity' => 10, 'price' => '₱₱',
                 'status' => 'approved', 'featured' => 0, 'days' => 52,
@@ -184,17 +189,6 @@ function seed_database(PDO $pdo): void
                 'chairs' => 3, 'stations' => 0, 'capacity' => 10, 'price' => '₱',
                 'status' => 'approved', 'featured' => 1, 'days' => 35,
                 'lat' => 6.92510, 'lng' => 126.24830, 'landmark' => 'Beachfront strip, 50 metres from the Dahican surfing area.',
-            ],
-            [
-                'owner' => 'liza@matilocator.test', 'category' => 'Nail & Spa',
-                'name' => 'Mati Nail & Spa Lounge', 'slug' => 'mati-nail-and-spa-lounge',
-                'address' => '2nd Floor, City Mall Annex, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
-                'contact' => '0918 222 3333', 'email' => 'relax@matinailspa.ph',
-                'description' => "A calm little escape above the city bustle. Mati Nail & Spa Lounge offers meticulous manicures and pedicures, gel polish, foot spas and full-body massage in private treatment rooms. All tools are sterilised after every client, and our polish collection is refreshed each season.",
-                'hours' => $standardHours($salonHours, $shortHours),
-                'chairs' => 0, 'stations' => 6, 'capacity' => 12, 'price' => '₱₱',
-                'status' => 'approved', 'featured' => 0, 'days' => 29,
-                'lat' => 6.95180, 'lng' => 126.22040, 'landmark' => 'City Mall Annex, second floor beside the cinema entrance.',
             ],
             [
                 'owner' => 'jomar@matilocator.test', 'category' => 'Barbershop',
@@ -239,6 +233,138 @@ function seed_database(PDO $pdo): void
                 'chairs' => 0, 'stations' => 4, 'capacity' => 8, 'price' => '₱₱₱',
                 'status' => 'rejected', 'featured' => 0, 'days' => 9,
                 'lat' => 6.93050, 'lng' => 126.24010, 'landmark' => 'Dahican Road, near the barangay gym.',
+            ],
+            [
+                'owner' => 'owner@matilocator.test', 'category' => 'Barbershop',
+                'name' => 'Fade District Barbershop', 'slug' => 'fade-district-barbershop',
+                'address' => 'Mabini Street, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
+                'contact' => '0917 123 4567', 'email' => 'hello@fadedistrict.ph',
+                'description' => "A modern barbershop in the heart of Poblacion with four chairs and a steady playlist. Fade District is known for clean skin fades, sharp line-ups and friendly, no-rush service. Walk-ins are welcome, and students get a discount on weekday afternoons.",
+                'hours' => $standardHours($weekdayHours, $shortHours),
+                'chairs' => 4, 'stations' => 0, 'capacity' => 12, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 1, 'days' => 48,
+                'lat' => 6.95120, 'lng' => 126.21480, 'landmark' => 'Mabini Street, a few doors from the public market.',
+            ],
+            [
+                'owner' => 'grace@matilocator.test', 'category' => 'Barbershop',
+                'name' => 'The Sharp Society', 'slug' => 'the-sharp-society',
+                'address' => 'Rizal Street, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
+                'contact' => '0999 234 5678', 'email' => 'hello@sharpsociety.ph',
+                'description' => "An upscale barber lounge on Rizal Street for men who want a precise, consultation-led cut. The team specialises in executive fades, beard sculpting and traditional straight-razor shaves. Complimentary coffee and a quiet waiting lounge come with every visit.",
+                'hours' => $standardHours($weekdayHours, $closed),
+                'chairs' => 3, 'stations' => 0, 'capacity' => 9, 'price' => '₱₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 44,
+                'lat' => 6.95840, 'lng' => 126.21890, 'landmark' => 'Rizal Street, above the bookstore near City Hall.',
+            ],
+            [
+                'owner' => 'jomar@matilocator.test', 'category' => 'Barbershop',
+                'name' => 'Dahican Surf Cuts', 'slug' => 'dahican-surf-cuts',
+                'address' => 'Dahican Beach Road, Dahican, Mati City', 'barangay' => 'Dahican',
+                'contact' => '0999 345 6789', 'email' => 'surf@dahicancuts.ph',
+                'description' => "A beachside barbershop built for the Dahican crowd. Surfers and visitors can walk in straight from the water for a quick cut, fade or beard tidy-up. The open-air waiting area and salt-air vibe make it a favourite weekend stop.",
+                'hours' => $standardHours($shortHours, $shortHours),
+                'chairs' => 3, 'stations' => 0, 'capacity' => 10, 'price' => '₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 37,
+                'lat' => 6.92280, 'lng' => 126.25120, 'landmark' => 'Beachfront, beside the surfboard rental stalls.',
+            ],
+            [
+                'owner' => 'owner@matilocator.test', 'category' => 'Barbershop',
+                'name' => 'Kingsmen Barber Lounge', 'slug' => 'kingsmen-barber-lounge',
+                'address' => 'Bonifacio Street, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
+                'contact' => '0917 456 7890', 'email' => 'kingsmen@example.ph',
+                'description' => "Kingsmen brings a classic barber-lounge feel to Bonifacio Street. Five chairs, hot-towel shaves and a big-screen sports corner keep the atmosphere relaxed. The barbers are especially good with textured hair and stubborn cowlicks.",
+                'hours' => $standardHours($weekdayHours, $shortHours),
+                'chairs' => 5, 'stations' => 0, 'capacity' => 16, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 33,
+                'lat' => 6.95620, 'lng' => 126.20690, 'landmark' => 'Bonifacio Street, near the old plaza.',
+            ],
+            [
+                'owner' => 'liza@matilocator.test', 'category' => 'Beauty Salon',
+                'name' => 'Bloom & Blush Beauty Bar', 'slug' => 'bloom-and-blush-beauty-bar',
+                'address' => 'Rizal Street, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
+                'contact' => '0918 567 8901', 'email' => 'hello@bloomandblush.ph',
+                'description' => "A bright beauty bar on Rizal Street offering hair, makeup and nail services under one roof. Bloom & Blush is popular for soft glam makeup, everyday blowouts and pampering facials. The team uses salon-grade products and keeps the space cool and welcoming.",
+                'hours' => $standardHours($salonHours, $shortHours),
+                'chairs' => 0, 'stations' => 5, 'capacity' => 14, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 31,
+                'lat' => 6.95490, 'lng' => 126.22070, 'landmark' => 'Rizal Street, beside the flower shop.',
+            ],
+            [
+                'owner' => 'andrea@matilocator.test', 'category' => 'Hair Salon',
+                'name' => 'Hair Theory Studio', 'slug' => 'hair-theory-studio',
+                'address' => 'Sainz Road, Sainz, Mati City', 'barangay' => 'Sainz',
+                'contact' => '0917 678 9012', 'email' => 'hello@hairtheory.ph',
+                'description' => "A boutique hair studio in Sainz focused on healthy hair and lived-in colour. Hair Theory is known for balayage, keratin smoothing and honest consultations. Every service starts with a proper hair and scalp assessment.",
+                'hours' => $standardHours($salonHours, $closed),
+                'chairs' => 0, 'stations' => 4, 'capacity' => 12, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 29,
+                'lat' => 6.93780, 'lng' => 126.20760, 'landmark' => 'Sainz Road, across from the elementary school.',
+            ],
+            [
+                'owner' => 'liza@matilocator.test', 'category' => 'Beauty Salon',
+                'name' => 'The Glam Room', 'slug' => 'the-glam-room',
+                'address' => 'Quezon Street, Matiao, Mati City', 'barangay' => 'Matiao',
+                'contact' => '0918 789 0123', 'email' => 'glam@theglamroom.ph',
+                'description' => "An events-focused beauty salon near Matiao Barangay Hall. The Glam Room handles bridal hair and makeup, special-occasion styling and facial treatments. Trials are available for brides and debutantes.",
+                'hours' => $standardHours($salonHours, $shortHours),
+                'chairs' => 0, 'stations' => 4, 'capacity' => 10, 'price' => '₱₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 27,
+                'lat' => 6.94680, 'lng' => 126.22940, 'landmark' => 'Quezon Street, near Matiao Barangay Hall.',
+            ],
+            [
+                'owner' => 'rico@matilocator.test', 'category' => 'Unisex Salon',
+                'name' => 'Coastal Glow Salon', 'slug' => 'coastal-glow-salon',
+                'address' => 'Dahican Road, Dahican, Mati City', 'barangay' => 'Dahican',
+                'contact' => '0999 890 1234', 'email' => 'hello@coastalglow.ph',
+                'description' => "A unisex salon along Dahican Road with a relaxed, beach-town feel. Coastal Glow offers cuts, colour, rebonding and foot spa services for the whole family. Walk-ins are welcome, but weekends fill up fast.",
+                'hours' => $standardHours($salonHours, $shortHours),
+                'chairs' => 0, 'stations' => 5, 'capacity' => 15, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 25,
+                'lat' => 6.92760, 'lng' => 126.24580, 'landmark' => 'Dahican Road, beside the beach resort entrance.',
+            ],
+            [
+                'owner' => 'andrea@matilocator.test', 'category' => 'Hair Salon',
+                'name' => 'Badas Hair Lounge', 'slug' => 'badas-hair-lounge',
+                'address' => 'Badas National Road, Badas, Mati City', 'barangay' => 'Badas',
+                'contact' => '0917 901 2345', 'email' => 'hello@badashair.ph',
+                'description' => "A friendly neighbourhood hair lounge on the Badas national road. The stylists specialise in cuts, blowouts and colour refreshes, with a strong focus on hair health. Parking is available beside the shop.",
+                'hours' => $standardHours($salonHours, $closed),
+                'chairs' => 0, 'stations' => 4, 'capacity' => 11, 'price' => '₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 23,
+                'lat' => 6.97150, 'lng' => 126.20450, 'landmark' => 'Badas National Road, near the covered court.',
+            ],
+            [
+                'owner' => 'rico@matilocator.test', 'category' => 'Unisex Salon',
+                'name' => 'Mayo Cuts & Styles', 'slug' => 'mayo-cuts-and-styles',
+                'address' => 'Mayo Road, Mayo, Mati City', 'barangay' => 'Mayo',
+                'contact' => '0999 012 3456', 'email' => 'mayo@cutsandstyles.ph',
+                'description' => "A community unisex salon in Mayo serving students, workers and families. Mayo Cuts & Styles keeps prices affordable without cutting corners on cleanliness or service. The shop is a short walk from the barangay health centre.",
+                'hours' => $standardHours($weekdayHours, $shortHours),
+                'chairs' => 0, 'stations' => 3, 'capacity' => 9, 'price' => '₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 21,
+                'lat' => 6.97700, 'lng' => 126.24200, 'landmark' => 'Mayo Road, beside the barangay health centre.',
+            ],
+            [
+                'owner' => 'jomar@matilocator.test', 'category' => 'Barbershop',
+                'name' => 'Southside Barber Co.', 'slug' => 'southside-barber-co',
+                'address' => 'Cabuaya Road, Cabuaya, Mati City', 'barangay' => 'Cabuaya',
+                'contact' => '0999 123 4567', 'email' => 'southside@barberco.ph',
+                'description' => "A no-frills barbershop on Cabuaya Road with a loyal local following. Southside Barber Co. is the place for quick cuts, clean fades and beard trims. The barbers are patient with kids and first-time customers.",
+                'hours' => $standardHours($shortHours, $shortHours),
+                'chairs' => 3, 'stations' => 0, 'capacity' => 10, 'price' => '₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 19,
+                'lat' => 6.91250, 'lng' => 126.23200, 'landmark' => 'Cabuaya Road, near the southbound bus stop.',
+            ],
+            [
+                'owner' => 'liza@matilocator.test', 'category' => 'Hair Salon',
+                'name' => 'Studio Bloom Hair & Makeup', 'slug' => 'studio-bloom-hair-and-makeup',
+                'address' => 'Mabini Street, Poblacion, Mati City', 'barangay' => 'Central (Poblacion)',
+                'contact' => '0918 234 5678', 'email' => 'studio@bloom.ph',
+                'description' => "A small studio on Mabini Street for hair and makeup that photographs well. Studio Bloom is a go-to for bridal hair, event makeup and polished blowouts. Book ahead during graduation and fiesta season.",
+                'hours' => $standardHours($salonHours, $shortHours),
+                'chairs' => 0, 'stations' => 4, 'capacity' => 12, 'price' => '₱₱₱',
+                'status' => 'approved', 'featured' => 0, 'days' => 17,
+                'lat' => 6.95720, 'lng' => 126.22310, 'landmark' => 'Mabini Street, above the coffee shop.',
             ],
         ];
 
@@ -359,7 +485,7 @@ function seed_database(PDO $pdo): void
                 ['Signature Cut', 'Consultation, cut, wash and style.', 200, 45],
                 ['Gentleman\'s Fade', 'Precision fade with razor line-up.', 180, 40],
                 ['Beard Sculpt', 'Beard trim, shape and conditioning.', 150, 25],
-                ['Cut + Straight Shave', 'The full grooming ritual.', 300, 60],
+                ['Cut + Straight Shave', 'The full barbering ritual.', 300, 60],
                 ['Charcoal Facial', 'Deep-cleansing facial for men.', 350, 45],
             ],
             'Glow Beauty Salon' => [
@@ -385,14 +511,6 @@ function seed_database(PDO $pdo): void
                 ['Beard Trim', 'Quick beard tidy-up.', 120, 20],
                 ['Haircut + Wash', 'Cut, shampoo and towel dry.', 230, 40],
                 ["Kids' Cut", 'For children 12 and under.', 130, 25],
-            ],
-            'Mati Nail & Spa Lounge' => [
-                ['Manicure', 'Shape, cuticle care, massage and polish.', 180, 30],
-                ['Pedicure', 'Soak, scrub, callus care and polish.', 220, 40],
-                ['Gel Polish', 'Long-lasting gel colour.', 350, 45],
-                ['Foot Spa', 'Warm soak, scrub, mask and massage.', 300, 45],
-                ['Full Body Massage', '60-minute Swedish massage.', 600, 60],
-                ['Facial', 'Customised facial for your skin type.', 500, 60],
             ],
             'Sharp Cuts Barbershop' => [
                 ['Classic Cut', 'Everyday cut, finished clean.', 130, 25],
@@ -476,7 +594,6 @@ function seed_database(PDO $pdo): void
             'Glow Beauty Salon'       => [6, 8, 10, 11],
             'Studio 126 Hair & Beauty'=> [6, 7, 3],
             'Coastal Cuts Barbershop' => [0, 2, 4, 7],
-            'Mati Nail & Spa Lounge'  => [11, 6, 10],
             'Sharp Cuts Barbershop'   => [2, 5, 8, 9],
             'Lush Locks Hair Studio'  => [6, 10, 7],
         ];
@@ -514,6 +631,23 @@ function seed_database(PDO $pdo): void
                 ]);
             }
         }
+
+        // -----------------------------------------------------------------
+        // Demo API key (documented in README)
+        // -----------------------------------------------------------------
+        $demoKey = 'mati_0123456789abcdef0123456789ab';
+        $keyStmt = $pdo->prepare(
+            'INSERT INTO api_keys (user_id, name, key_prefix, key_hash, scopes, created_at)
+             VALUES (:user_id, :name, :prefix, :hash, :scopes, :created)'
+        );
+        $keyStmt->execute([
+            ':user_id' => $adminId,
+            ':name'    => 'Demo integration key',
+            ':prefix'  => substr($demoKey, 0, 14),
+            ':hash'    => hash('sha256', $demoKey),
+            ':scopes'  => 'shops:read,shops:write,shops:delete,categories:read',
+            ':created' => gmdate('Y-m-d H:i:s'),
+        ]);
 
         $pdo->commit();
     } catch (Throwable $e) {

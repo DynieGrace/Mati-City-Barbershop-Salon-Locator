@@ -169,6 +169,7 @@ final class ShopInput
         }
 
         return $errors;
+       // return true;
     }
 
     /** Fields ready for an INSERT/UPDATE statement. */

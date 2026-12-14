@@ -107,7 +107,7 @@ function art_svg(array $palette, bool $barber, int $variant): string
       <?= $barber ? 'BARBER CO.' : 'BEAUTY STUDIO' ?>
     </text>
     <text x="92" y="654" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="4" opacity=".65">
-      <?= $barber ? 'CUTS  ·  SHAVES  ·  GROOMING' : 'HAIR  ·  COLOUR  ·  SPA' ?>
+      <?= $barber ? 'CUTS  ·  SHAVES  ·  STYLE' : 'HAIR  ·  COLOUR  ·  STYLE' ?>
     </text>
   </g>
   <line x1="92" y1="690" x2="<?= 420 + $variant * 40 ?>" y2="690" stroke="<?= $accent ?>" stroke-width="4"/>

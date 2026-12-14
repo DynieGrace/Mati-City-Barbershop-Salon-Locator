@@ -136,7 +136,7 @@
         <div class="how-copy">
             <p class="eyebrow eyebrow-light">A local directory, built properly</p>
             <h2>From “I need a cut”<br>to <em>“I'm in the chair.”</em></h2>
-            <p>The Mati City Barbershop &amp; Salon Locator brings the city's grooming scene together. Browse verified listings, check what a service actually costs, then get directions in one tap.</p>
+            <p>The Mati City Barbershop &amp; Salon Locator brings the city's barbershops and salons together. Browse verified listings, check what a service actually costs, then get directions in one tap.</p>
             <a class="btn btn-cream" href="<?= url('/shops') ?>">Start exploring <?= icon('arrow-right') ?></a>
         </div>
 

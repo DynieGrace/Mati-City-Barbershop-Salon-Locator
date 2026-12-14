@@ -4,12 +4,42 @@ declare(strict_types=1);
 /**
  * Return the shared PDO connection. On first run the schema and demo seed
  * data are created automatically so the app is immediately usable.
- *
- * The actual connection object is owned by the App\Database singleton.
  */
 function db(): PDO
 {
-    return \App\Database::connection();
+    static $pdo = null;
+
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+
+    $path = config('db_path');
+    $dir = dirname($path);
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+
+    $isNew = !is_file($path) || filesize($path) === 0;
+
+    try {
+        $pdo = new PDO('sqlite:' . $path, null, null, [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ]);
+        $pdo->exec('PRAGMA foreign_keys = ON');
+        $pdo->exec('PRAGMA busy_timeout = 5000');
+
+        if ($isNew) {
+            install_database($pdo, true);
+        }
+    } catch (Throwable $e) {
+        error_log('Database connection failed: ' . $e->getMessage());
+        http_response_code(500);
+        exit('A database error occurred. Please try again later.');
+    }
+
+    return $pdo;
 }
 
 /**

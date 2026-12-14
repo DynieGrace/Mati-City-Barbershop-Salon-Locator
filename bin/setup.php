@@ -22,6 +22,31 @@ if ($fresh && is_file($dbPath)) {
 }
 
 $pdo = db();
+
+// Ensure the demo API key documented in the README exists. Idempotent, so
+// running setup on an existing database is safe.
+$demoKey = 'mati_0123456789abcdef0123456789ab';
+$demoHash = hash('sha256', $demoKey);
+$keyCheck = $pdo->prepare('SELECT COUNT(*) FROM api_keys WHERE key_hash = :hash');
+$keyCheck->execute([':hash' => $demoHash]);
+if ((int) $keyCheck->fetchColumn() === 0) {
+    $adminId = (int) $pdo->query("SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1")->fetchColumn();
+    if ($adminId > 0) {
+        $keyStmt = $pdo->prepare(
+            'INSERT INTO api_keys (user_id, name, key_prefix, key_hash, scopes, created_at)
+             VALUES (:user_id, :name, :prefix, :hash, :scopes, :created)'
+        );
+        $keyStmt->execute([
+            ':user_id' => $adminId,
+            ':name'    => 'Demo integration key',
+            ':prefix'  => substr($demoKey, 0, 14),
+            ':hash'    => $demoHash,
+            ':scopes'  => 'shops:read,shops:write,shops:delete,categories:read',
+            ':created' => gmdate('Y-m-d H:i:s'),
+        ]);
+    }
+}
+
 $counts = [
     'users'      => (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn(),
     'owners'     => (int) $pdo->query('SELECT COUNT(*) FROM shop_owners')->fetchColumn(),
@@ -48,4 +73,6 @@ echo "  Owner     owner@matilocator.test     / Owner@123\n";
 echo "  Owner     liza@matilocator.test      / Owner@123\n";
 echo "  Customer  customer@matilocator.test  / Customer@123\n";
 echo "  Pending   pending@matilocator.test   / Owner@123\n\n";
+echo "API key (scopes: shops:read, shops:write, shops:delete, categories:read)\n";
+echo "  " . $demoKey . "\n\n";
 echo "Run the app:  php -S 127.0.0.1:8000 -t public public/router.php\n";

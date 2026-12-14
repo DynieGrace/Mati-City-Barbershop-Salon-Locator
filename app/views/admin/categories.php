@@ -75,7 +75,7 @@
                 </div>
                 <div class="field">
                     <label for="new-name">Name</label>
-                    <input type="text" id="new-name" name="name" value="<?= e($values['name'] ?? '') ?>" maxlength="60" required placeholder="e.g. Grooming Lounge">
+                    <input type="text" id="new-name" name="name" value="<?= e($values['name'] ?? '') ?>" maxlength="60" required placeholder="e.g. Style Lounge">
                     <?php if ($error = field_error($errors, 'name')): ?><p class="field-error"><?= icon('alert') ?> <?= e($error) ?></p><?php endif; ?>
                 </div>
                 <div class="field">
